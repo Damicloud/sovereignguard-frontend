@@ -1,11 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { ShieldCheck, Activity, Users, Settings } from 'lucide-react';
+import { Activity, Users, Settings } from 'lucide-react';
 import { TransactionForm } from './components/TransactionForm';
 import { LiveAlerts } from './components/LiveAlerts';
 import { RecentTransactions } from './components/RecentTransactions';
 import { ExecutiveView } from './components/ExecutiveView';
 import { AuditLogViewer } from './components/AuditLogViewer';
 import { useFraudStore } from './store/fraudStore';
+import logo from './assets/logo.png';
 
 function App() {
   const [viewMode, setViewMode] = React.useState<'compliance' | 'executive' | 'audit' | 'settings'>('compliance');
@@ -43,9 +44,9 @@ function App() {
       
       {/* Sidebar - Sovereign FinTech styling */}
       <aside className="w-full md:w-64 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0">
-        <div className="p-6 border-b border-white/5 flex items-center gap-3">
-          <ShieldCheck className="text-slate-300" size={28} />
-          <h1 className="font-black text-xl tracking-tight text-white uppercase">Sovereign<span className="text-slate-500">Guard</span></h1>
+        <div className="p-6 border-b border-white/5 flex flex-col items-center justify-center gap-3 text-center">
+          <img src={logo} alt="SovereignGuard Logo" className="h-14 w-14 object-contain rounded-sm" />
+          <h1 className="font-black text-2xl tracking-tight text-white uppercase">Sovereign<br/><span className="text-slate-500">Guard</span></h1>
         </div>
         
         <nav className="flex-1 p-4 space-y-2">
